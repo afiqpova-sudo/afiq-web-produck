@@ -1,0 +1,464 @@
+Berikut adalah kode HTML/CSS untuk halaman produk yang keren dan responsif, sesuai permintaan Anda.
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Produk Afiq Official | Digital Service Partner</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 30%, #0a0f1e, #03050b);
+      color: #eef5ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #10131f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffb347;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 1.8rem;
+    }
+
+    /* header / hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      background: rgba(12, 17, 29, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 1.2rem 2rem;
+      border: 1px solid rgba(255, 180, 71, 0.3);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ffb347;
+      box-shadow: 0 0 12px rgba(255, 180, 71, 0.5);
+      transition: transform 0.2s ease;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFF5E0, #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      font-size: 0.9rem;
+      color: #cfdfed;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-wa, .btn-tg, .btn-channel {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e2a3a;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      font-size: 0.9rem;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-wa { background: #25D366; color: #0a0f1e; }
+    .btn-tg { background: #0088cc; }
+    .btn-channel { background: #2c3e4e; border: 1px solid #ffb34780; }
+    .btn-wa:hover, .btn-tg:hover, .btn-channel:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+      box-shadow: 0 10px 18px -6px rgba(0,0,0,0.4);
+    }
+
+    /* bagian utama grid produk */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 5px solid #ffb347;
+      padding-left: 1.2rem;
+    }
+    .section-title i {
+      color: #ffb347;
+      font-size: 1.7rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.7rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: rgba(18, 24, 38, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 180, 71, 0.25);
+      box-shadow: 0 12px 26px -10px rgba(0,0,0,0.3);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #ffb347aa;
+      background: rgba(22, 30, 48, 0.85);
+      box-shadow: 0 22px 32px -12px #ffb34720;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #ffb34760;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .card-header h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #FFF3CF, #FFC371);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card-header i {
+      font-size: 2rem;
+      color: #ffb347;
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,240,0.08);
+      font-weight: 500;
+    }
+    .price-tag {
+      font-weight: 800;
+      color: #ffcf8a;
+      background: #00000040;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+    .item-name {
+      font-weight: 500;
+    }
+    .order-hint {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .btn-order {
+      background: linear-gradient(95deg, #ffb347, #ff8c1a);
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #0a0c16;
+      text-decoration: none;
+      transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .btn-order i {
+      font-size: 1rem;
+    }
+    .btn-order:hover {
+      background: #ff9f2e;
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px #ffb34760;
+    }
+
+    /* group row khusus untuk harga panjang */
+    .compact-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .badge-price {
+      background: #0f1422;
+      border-radius: 60px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #ffb34760;
+    }
+    .badge-price span {
+      color: #ffb347;
+      font-weight: 800;
+    }
+
+    hr {
+      border-color: #ffb34730;
+      margin: 10px 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: rgba(0,0,0,0.4);
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      border-top: 1px solid #ffb34740;
+    }
+    .watermark {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+    @media (max-width: 680px) {
+      .container {
+        padding: 1rem;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .contact-buttons {
+        justify-content: center;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header dengan logo dan kontak -->
+  <div class="hero">
+    <div class="logo-area">
+      <img class="logo-img" src="https://cdn.phototourl.com/free/2026-06-08-1bc5377e-5c09-4bbf-af20-eeb212cf4fbd.jpg" alt="Logo Afiq Official">
+      <div class="brand">
+        <h1>💥 PRODUK AFIQ OFFICIAL 💥</h1>
+        <p><i class="fas fa-globe"></i> 🌐 Your Trusted Digital Service Partner ⚡</p>
+      </div>
+    </div>
+    <div class="contact-buttons">
+      <a href="https://wa.me/6285166946967" class="btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="https://t.me/afiqofficialreal" class="btn-tg" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
+      <a href="https://whatsapp.com/channel/0029VbB8pGC4NVitFoAJJM3n" class="btn-channel" target="_blank"><i class="fab fa-whatsapp"></i> Channel WA</a>
+    </div>
+  </div>
+
+  <!-- Daftar kategori produk sesuai deskripsi detail -->
+
+  <!-- 1. SEWA BOTZ PUSH KONTAK -->
+  <div class="section-title"><i class="fas fa-robot"></i> 🤖 SEWA BOTZ PUSH KONTAK</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>⏱️ Paket Sewa</h3><i class="fas fa-clock"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">1 Jam</span><span class="price-tag">2.000</span></li>
+        <li><span class="item-name">2 Jam</span><span class="price-tag">3.000</span></li>
+        <li><span class="item-name">3 Jam</span><span class="price-tag">4.000</span></li>
+        <li><span class="item-name">1 Hari</span><span class="price-tag">5.000</span></li>
+        <li><span class="item-name">2 Hari</span><span class="price-tag">7.000</span></li>
+        <li><span class="item-name">5 Hari</span><span class="price-tag">10.000</span></li>
+        <li><span class="item-name">1 Minggu + 3 Hari</span><span class="price-tag">15.000</span></li>
+        <li><span class="item-name">2 Minggu + 3 Hari</span><span class="price-tag">20.000</span></li>
+        <li><span class="item-name">3 Minggu</span><span class="price-tag">25.000</span></li>
+        <li><span class="item-name">1 Bulan (Full)</span><span class="price-tag">30.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Hallo%20Afiq%20Official,%20saya%20mau%20sewa%20Botz%20Push%20Kontak" target="_blank"><i class="fab fa-whatsapp"></i> Beli via WA</a></div>
+    </div>
+  </div>
+
+  <!-- 2. BOTZ BUG + MURBUG BY AFIQ (disatukan dalam 2 card) -->
+  <div class="section-title"><i class="fas fa-bug"></i> 🐞 BUG & MURBUG SERVICES</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>🐞 BOTZ BUG</h3><i class="fas fa-skull"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">💥 1 Minggu</span><span class="price-tag">10.000</span></li>
+        <li><span class="item-name">💥 1 Bulan</span><span class="price-tag">20.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Saya%20minat%20Botz%20Bug" target="_blank"><i class="fab fa-whatsapp"></i> Pesan Botz Bug</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>⚙️ MURBUG BY AFIQ</h3><i class="fas fa-microchip"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">🧩 1 Minggu</span><span class="price-tag">10.000</span></li>
+        <li><span class="item-name">🧩 3 Minggu</span><span class="price-tag">15.000</span></li>
+        <li><span class="item-name">🧩 1 Bulan</span><span class="price-tag">20.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Mau%20Murbug%20by%20Afiq" target="_blank"><i class="fab fa-whatsapp"></i> Pesan Murbug</a></div>
+    </div>
+  </div>
+
+  <!-- 3. JASA BUG + NOKOS INDO & MURID NOKOS -->
+  <div class="section-title"><i class="fas fa-shield-alt"></i> 🛠️ JASA BUG & NOKOS</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>🔧 JASA BUG</h3><i class="fas fa-vial"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">🔹 LOW / Nomor</span><span class="price-tag">3.000</span></li>
+        <li><span class="item-name">🔸 MEDIUM / Nomor</span><span class="price-tag">5.000</span></li>
+        <li><span class="item-name">🔻 HIGH / Nomor</span><span class="price-tag">7.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Jasa%20Bug%20level%20..." target="_blank"><i class="fab fa-whatsapp"></i> Order Jasa Bug</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>📱 NOKOS INDO</h3><i class="fas fa-phone-alt"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">💰 NOKOS INDO / Nomor</span><span class="price-tag">7.000</span></li>
+        <li><span class="item-name">🌍 NOKOS LUAR</span><span class="price-tag">CLOSE DULU</span></li>
+        <li><span class="item-name">🎓 MURID NOKOS</span><span class="price-tag">10.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Nokos%20Indo%20saya%20butuh" target="_blank"><i class="fab fa-whatsapp"></i> Pesan Nokos</a></div>
+    </div>
+  </div>
+
+  <!-- 4. PANEL PTERODACTYL + PANEL ROLE (digabung dalam 2 card biar rapi) -->
+  <div class="section-title"><i class="fas fa-server"></i> 💻 PANEL & RESELLER</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>🦖 PTERODACTYL</h3><i class="fas fa-database"></i></div>
+      <div class="compact-prices">
+        <span class="badge-price">1GB = <span>1.000</span></span> <span class="badge-price">2GB = <span>2.000</span></span> <span class="badge-price">3GB = <span>3.000</span></span>
+        <span class="badge-price">4GB = <span>4.000</span></span> <span class="badge-price">5GB = <span>5.000</span></span> <span class="badge-price">6GB = <span>6.000</span></span>
+        <span class="badge-price">7GB = <span>7.000</span></span> <span class="badge-price">8GB = <span>8.000</span></span> <span class="badge-price">9GB = <span>9.000</span></span>
+        <span class="badge-price">10GB = <span>10.000</span></span> <span class="badge-price">⚡ Unlimited = <span>12.000</span></span>
+      </div>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Panel%20Pterodactyl%20kapasitas..." target="_blank"><i class="fab fa-whatsapp"></i> Beli Panel</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>👑 PANEL ROLE</h3><i class="fas fa-crown"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">💠 RESELLER PANEL</span><span class="price-tag">15.000</span></li>
+        <li><span class="item-name">💠 ADMIN PANEL</span><span class="price-tag">20.000</span></li>
+        <li><span class="item-name">💠 PT PANEL</span><span class="price-tag">30.000</span></li>
+        <li><span class="item-name">💠 OWN PANEL</span><span class="price-tag">40.000</span></li>
+        <li><span class="item-name">💠 TK PANEL</span><span class="price-tag">60.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Minat%20ambil%20Role%20Panel" target="_blank"><i class="fab fa-whatsapp"></i> Ambil Role</a></div>
+    </div>
+  </div>
+
+  <!-- 5. JASA RENAME SC + SC PREMIUM -->
+  <div class="section-title"><i class="fas fa-code-branch"></i> 🧾 RENAME & SCRIPT PREMIUM</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>✏️ JASA RENAME SC</h3><i class="fas fa-pen-fancy"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">Separuh</span><span class="price-tag">10.000</span></li>
+        <li><span class="item-name">🪄 Full Rename</span><span class="price-tag">15.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Rename%20SC%20saya%20butuh" target="_blank"><i class="fab fa-whatsapp"></i> Order Rename</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>🚀 SC PREMIUM</h3><i class="fas fa-gem"></i></div>
+      <ul class="price-list">
+        <li><span class="item-name">⭐ SC PUSH VIP</span><span class="price-tag">15.000</span></li>
+        <li><span class="item-name">💎 SC PUSH VIP ANTI KENON 90%</span><span class="price-tag">35.000</span></li>
+        <li><span class="item-name">🔥 SC BUG VIP</span><span class="price-tag">15.000 – 60.000</span></li>
+        <li><span class="item-name">🧠 SC MD (Fitur 1000++)</span><span class="price-tag">10.000</span></li>
+        <li><span class="item-name">⚙️ SC MD (Fitur 2000++)</span><span class="price-tag">20.000</span></li>
+        <li><span class="item-name">💥 SC MD (Fitur 3000+++)</span><span class="price-tag">30.000</span></li>
+      </ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Saya%20mau%20beli%20Script%20Premium" target="_blank"><i class="fab fa-whatsapp"></i> Beli SC</a></div>
+    </div>
+  </div>
+
+  <!-- 6. KELAS & MURID -->
+  <div class="section-title"><i class="fas fa-graduation-cap"></i> 🎯 KELAS & MURID</div>
+  <div class="product-grid">
+    <div class="card">
+      <div class="card-header"><h3>📘 MURID SUNTIK SOSMED</h3><i class="fas fa-chalkboard-user"></i></div>
+      <ul class="price-list"><li><span class="item-name">Biaya Belajar</span><span class="price-tag">15.000</span></li></ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Masuk%20kelas%20Murid%20Suntik%20Sosmed" target="_blank"><i class="fab fa-whatsapp"></i> Daftar Kelas</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>📗 MURID RENAME</h3><i class="fas fa-signature"></i></div>
+      <ul class="price-list"><li><span class="item-name">Biaya Belajar Rename</span><span class="price-tag">20.000</span></li></ul>
+      <div class="order-hint"><a class="btn-order" href="https://wa.me/6285166946967?text=Daftar%20Murid%20Rename" target="_blank"><i class="fab fa-whatsapp"></i> Daftar Murid</a></div>
+    </div>
+  </div>
+
+  <!-- KONTAK RESMI & FOOTER dengan informasi tambahan -->
+  <div class="footer-note">
+    <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+      <span><i class="fab fa-whatsapp"></i> wa.me/6285166946967</span>
+      <span><i class="fab fa-telegram"></i> t.me/afiqofficialreal</span>
+      <span><i class="fab fa-whatsapp"></i> Channel: whatsapp.com/channel/0029VbB8pGC4NVitFoAJJM3n</span>
+    </div>
+    <p style="font-weight: 500;">📞 KONTAK RESMI: langsung klik tombol WhatsApp di setiap produk atau hubungi via kontak di atas.</p>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">💡 Setiap pembelian langsung arahkan ke WhatsApp resmi Afiq Official. Dukungan 24 jam.</p>
+    <div class="watermark">© 2026 Afiq Official — Digital Service Partner — Fast Response & Trusted</div>
+  </div>
+</div>
+</body>
+</html>
+```
